@@ -1,0 +1,200 @@
+
+import { useState } from 'react';
+
+// Sample data for news articles
+const data = [
+  {
+    id: 1,
+    title: 'Breaking News: Global Markets React to New Policies',
+    desc: 'An in-depth look at how recent government policies are impacting stock markets around the world.',
+    img: 'https://placehold.co/600x400/CCCCCC/000000?text=News%20Image',
+  },
+  {
+    id: 2,
+    title: 'Technology Trends: The Rise of Quantum Computing',
+    desc: 'Exploring the potential of quantum computing and its implications for the future of technology and data security.',
+    img: 'https://placehold.co/600x400/999999/FFFFFF?text=Tech',
+  },
+  {
+    id: 3,
+    title: 'Culture & Arts: The Revival of Classical Music',
+    desc: 'From concert halls to streaming platforms, classical music is finding a new audience and a modern voice.',
+    img: 'https://placehold.co/600x400/E5E5E5/000000?text=Culture',
+  },
+  {
+    id: 4,
+    title: 'Sports: A Historic Win for the National Team',
+    desc: 'Analyzing the key moments and standout performances from last night\'s championship game.',
+    img: 'https://placehold.co/600x400/666666/FFFFFF?text=Sports',
+  },
+  {
+    id: 5,
+    title: 'Health & Science: Breakthrough in Cancer Research',
+    desc: 'New study reveals promising results for a novel treatment, offering hope for millions.',
+    img: 'https://placehold.co/600x400/333333/FFFFFF?text=Health',
+  },
+];
+
+export default function NewsH() {
+  const [adsData, setAdsData] = useState(data);
+  const [editingId, setEditingId] = useState<number | null>(null);
+  const [editForm, setEditForm] = useState({ title: '', desc: '' });
+  const [toast, setToast] = useState<{ message: string; type: 'success' | 'error' | 'info' } | null>(null);
+
+  const showToast = (message: string, type: 'success' | 'error' | 'info') => {
+    setToast({ message, type });
+    setTimeout(() => setToast(null), 3000);
+  };
+
+  const handleEdit = (id: number) => {
+    const item = adsData.find(item => item.id === id);
+    if (item) {
+      setEditingId(id);
+      setEditForm({ title: item.title, desc: item.desc });
+      showToast('Edit mode activated', 'info');
+    }
+  };
+
+  const handleSave = (id: number) => {
+    if (!editForm.title.trim() || !editForm.desc.trim()) {
+      showToast('Please fill in both title and description', 'error');
+      return;
+    }
+    setAdsData(prevData => 
+      prevData.map(item => 
+        item.id === id 
+          ? { ...item, title: editForm.title, desc: editForm.desc }
+          : item
+      )
+    );
+    setEditingId(null);
+    setEditForm({ title: '', desc: '' });
+    showToast('Advertisement updated successfully!', 'success');
+  };
+
+  const handleCancel = () => {
+    setEditingId(null);
+    setEditForm({ title: '', desc: '' });
+    showToast('Edit cancelled', 'info');
+  };
+
+  const handleDelete = (id: number) => {
+    if (window.confirm('Are you sure you want to delete this advertisement?')) {
+      setAdsData(prevData => prevData.filter(item => item.id !== id));
+      showToast('Advertisement deleted successfully!', 'success');
+    }
+  };
+
+  const handleInputChange = (field: 'title' | 'desc', value: string) => {
+    setEditForm(prev => ({ ...prev, [field]: value }));
+  };
+
+  return (
+    <div className="bg-gray-100 min-h-screen text-gray-900 p-8 relative">
+      {/* Toast Notification */}
+      {toast && (
+        <div className={`fixed top-4 right-4 z-50 p-4 rounded-lg shadow-lg transition-all duration-300 ${
+          toast.type === 'success' ? 'bg-green-500 text-white' :
+          toast.type === 'error' ? 'bg-red-500 text-white' :
+          'bg-blue-500 text-white'
+        }`}>
+          <div className="flex items-center space-x-2">
+            <span>{toast.message}</span>
+            <button 
+              onClick={() => setToast(null)}
+              className="ml-2 text-white hover:text-gray-200"
+            >
+              ×
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* Page Title */}
+      <h1 className="text-3xl font-bold text-center mb-10 text-gray-800">News Dashboard</h1>
+
+      {/* Cards Container */}
+      <div className="container mx-auto">
+        <div className="flex flex-row overflow-x-auto gap-6 p-4">
+          {adsData.map((item) => (
+            <div key={item.id} className="flex-shrink-0 w-72 bg-white rounded-xl shadow-lg overflow-hidden transition-transform transform hover:scale-105">
+              {/* News Image */}
+              <div className="h-48 overflow-hidden">
+                <img src={item.img} alt={item.title} className="w-full h-full object-cover" />
+              </div>
+              
+              <div className="p-6">
+                {/* News Date */}
+                <div className="text-sm text-gray-500 mb-2">
+                  <span>{new Date().toLocaleDateString()}</span>
+                </div>
+                
+                {/* Title and Description */}
+                <div className="flex flex-col">
+                  {editingId === item.id ? (
+                    <div className="space-y-3">
+                      <input
+                        type="text"
+                        value={editForm.title}
+                        onChange={(e) => handleInputChange('title', e.target.value)}
+                        className="w-full p-2 border border-gray-300 rounded-lg text-lg font-bold"
+                        placeholder="Advertisement Title"
+                      />
+                      <textarea
+                        value={editForm.desc}
+                        onChange={(e) => handleInputChange('desc', e.target.value)}
+                        className="w-full p-2 border border-gray-300 rounded-lg text-sm"
+                        placeholder="Advertisement Description"
+                        rows={3}
+                      />
+                    </div>
+                  ) : (
+                    <>
+                      <h2 className="text-xl font-bold mb-2 text-gray-800 line-clamp-2">{item.title}</h2>
+                      <p className="text-gray-600 text-sm line-clamp-3">{item.desc}</p>
+                    </>
+                  )}
+                </div>
+                
+                {/* Action Buttons */}
+                <div className="mt-4 flex space-x-4">
+                  {editingId === item.id ? (
+                    <>
+                      <button 
+                        onClick={() => handleSave(item.id)}
+                        className="flex-1 bg-green-500 text-white text-center py-2 rounded-lg font-semibold hover:bg-green-600 transition-colors"
+                      >
+                        Save
+                      </button>
+                      <button 
+                        onClick={handleCancel}
+                        className="flex-1 bg-gray-500 text-white text-center py-2 rounded-lg font-semibold hover:bg-gray-600 transition-colors"
+                      >
+                        Cancel
+                      </button>
+                    </>
+                  ) : (
+                    <>
+                      <button 
+                        onClick={() => handleEdit(item.id)}
+                        className="flex-1 bg-blue-500 text-white text-center py-2 rounded-lg font-semibold hover:bg-blue-600 transition-colors"
+                      >
+                        Edit
+                      </button>
+                      <button 
+                        onClick={() => handleDelete(item.id)}
+                        className="flex-1 bg-red-500 text-white text-center py-2 rounded-lg font-semibold hover:bg-red-600 transition-colors"
+                      >
+                        Delete
+                      </button>
+                    </>
+                  )}
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}

@@ -2,7 +2,11 @@ import { ThemeProvider } from "@/components/theme-provider"
 import { ModeToggle } from '../components/mode-toggle.tsx' 
 import type { ReactNode } from 'react'
 
-export default function Sidebar({ children }: { children?: ReactNode }){
+
+interface SidebarProps {
+  isVisible: boolean;
+}
+export default function Sidebar({ children }: { children?: ReactNode } , { isVisible }: SidebarProps){
 
 
     const dual = [
@@ -24,7 +28,7 @@ export default function Sidebar({ children }: { children?: ReactNode }){
     ]
    return( <>
 
-   <div className="sidebar-contener  w-35% h-100vh bg-gray-500 ">
+   <div className={`sidebar-contener  w-35% h-100vh bg-gray-500" ${isVisible ? '' : ' hidden'}`}>
        {dual.map(item =>(
         <>
         <div className="dual-boot" >
@@ -45,7 +49,7 @@ export default function Sidebar({ children }: { children?: ReactNode }){
                     {children}
                 </div>
             </ThemeProvider>
-        </div>
+        </div>VVV
 
         <div className="sidebar-content">
             <ul>

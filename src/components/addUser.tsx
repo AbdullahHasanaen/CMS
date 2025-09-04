@@ -21,9 +21,10 @@ const AddUserModal: React.FC<AddUserModalProps> = ({ onSave, onClose }) => {
         e.preventDefault();
         onSave({ id: 0, name, roll, dateCreated: '', dateUpdated: '' }); 
     };
+    
 
     return (
-        <div className="fixed inset-0 bg-gray-600 bg-opacity-50 overflow-y-auto h-full w-full flex justify-center items-center">
+        <div className="fixed inset-0 z-50 backdrop-blur-lg bg-black/50 overflow-y-auto h-full w-full flex justify-center items-center">
             <div className="bg-white dark:bg-gray-800 p-8 rounded-lg shadow-xl w-96">
                 <h2 className="text-xl font-bold mb-4">Add New User</h2>
                 <form onSubmit={handleSubmit}>
