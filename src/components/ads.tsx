@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import NewsH from './ads-horizontal.tsx';
 const data = [
   {
     id: 1,
@@ -101,15 +100,15 @@ export default function Ads() {
       {/* Toast Notification */}
       {toast && (
         <div className={`fixed top-4 right-4 z-50 p-4 rounded-lg shadow-lg transition-all duration-300 ${
-          toast.type === 'success' ? 'bg-green-500 text-white' :
-          toast.type === 'error' ? 'bg-red-500 text-white' :
-          'bg-blue-500 text-white'
+          toast.type === 'success' ? 'bg-green-500 text-gray-900' :
+          toast.type === 'error' ? 'bg-red-500 text-gray-900' :
+          'bg-blue-500 text-gray-900'
         }`}>
           <div className="flex items-center space-x-2">
             <span>{toast.message}</span>
             <button 
               onClick={() => setToast(null)}
-              className="ml-2 text-white hover:text-gray-200"
+              className="ml-2 text-gray-900 hover:text-black-500"
             >
               ×
             </button>
@@ -121,7 +120,6 @@ export default function Ads() {
       <h1 className="text-3xl font-bold text-center mb-10 text-gray-800">Advetisment Dashboard</h1>
        
       {/* Cards Container */}
-      {adsData.filter(item => item.screen === 'H').length > 0 ? (
 
         <div className="container mx-auto">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
@@ -172,13 +170,13 @@ export default function Ads() {
                     <>
                       <button 
                         onClick={() => handleSave(item.id)}
-                        className="flex-1 bg-green-500 text-white text-center py-2 rounded-lg font-semibold hover:bg-green-600 transition-colors"
+                        className="flex-1 bg-green-500 text-black text-center py-2 rounded-lg font-semibold hover:bg-green-600 transition-colors"
                       >
                         Save
                       </button>
                       <button 
                         onClick={handleCancel}
-                        className="flex-1 bg-gray-500 text-white text-center py-2 rounded-lg font-semibold hover:bg-gray-600 transition-colors"
+                        className="flex-1 bg-gray-500 text-black text-center py-2 rounded-lg font-semibold hover:bg-gray-600 transition-colors"
                       >
                         Cancel
                       </button>
@@ -187,13 +185,13 @@ export default function Ads() {
                     <>
                       <button 
                         onClick={() => handleEdit(item.id)}
-                        className="flex-1 bg-blue-500 text-white text-center py-2 rounded-lg font-semibold hover:bg-blue-600 transition-colors"
+                        className="flex-1 bg-blue-500 text-gray text-center py-2 rounded-lg font-semibold hover:bg-blue-600 transition-colors"
                       >
                         Edit
                       </button>
                       <button 
                         onClick={() => handleDelete(item.id)}
-                        className="flex-1 bg-red-500 text-white text-center py-2 rounded-lg font-semibold hover:bg-red-600 transition-colors"
+                        className="flex-1 bg-red-500 text-gray text-center py-2 rounded-lg font-semibold hover:bg-red-600 transition-colors"
                       >
                         Delete
                       </button>
@@ -205,9 +203,7 @@ export default function Ads() {
           ))}
         </div>
       </div>
-      ) : (
-        <NewsH />
-      )}
+      
       
      
     </div>

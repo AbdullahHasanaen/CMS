@@ -1,7 +1,7 @@
 import { useState } from 'react';
 
 // Sample data for news articles
-const data = [
+export const data = [
   {
     id: 1,
     title: 'Breaking News: Global Markets React to New Policies',
