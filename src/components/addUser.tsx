@@ -39,9 +39,9 @@ const AddUserModal: React.FC<AddUserModalProps> = ({ onSave, onClose }) => {
                         />
                     </div>
                     <div className="mb-4">
-                        <label className="block text-gray-700 dark:text-gray-300">Roll:</label>
+                        <label className="block text-gray-700 dark:text-gray-300">Password</label>
                         <input
-                            type="text"
+                            type="password"
                             value={roll}
                             onChange={(e) => setRoll(e.target.value)}
                             className="w-full mt-2 p-2 border rounded-lg bg-gray-100 dark:bg-gray-700 dark:text-gray-200"

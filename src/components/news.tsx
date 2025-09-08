@@ -191,13 +191,13 @@ export default function News() {
                       <>
                         <button 
                           onClick={() => handleSave(item.id)}
-                          className="flex-1 bg-green-500 text-white text-center py-2 rounded-lg font-semibold hover:bg-green-600 transition-colors"
+                          className="flex-1 bg-green-500 text-gray text-center py-2 rounded-lg font-semibold hover:bg-green-600 transition-colors"
                         >
                           Save
                         </button>
                         <button 
                           onClick={handleCancel}
-                          className="flex-1 bg-gray-500 text-white text-center py-2 rounded-lg font-semibold hover:bg-gray-600 transition-colors"
+                          className="flex-1 bg-gray-500 text-gray text-center py-2 rounded-lg font-semibold hover:bg-gray-600 transition-colors"
                         >
                           Cancel
                         </button>
@@ -206,7 +206,7 @@ export default function News() {
                       <>
                         <button 
                           onClick={() => handleEdit(item.id)}
-                          className="flex-1 bg-blue-500 text-white text-center py-2 rounded-lg font-semibold hover:bg-blue-600 transition-colors"
+                          className="flex-1 bg-blue-500 text-gray text-center py-2 rounded-lg font-semibold hover:bg-blue-600 transition-colors"
                         >
                           Edit
                         </button>
@@ -216,7 +216,7 @@ export default function News() {
                             console.log('Delete button clicked, item ID:', item.id);
                             handleDelete(item.id);
                           }}
-                          className="flex-1 bg-red-500 text-white text-center py-2 rounded-lg font-semibold hover:bg-red-600 transition-colors"
+                          className="flex-1 bg-red-500 text-gray text-center py-2 rounded-lg font-semibold hover:bg-red-600 transition-colors"
                         >
                           Delete
                         </button>
@@ -287,13 +287,13 @@ export default function News() {
                       <>
                         <button 
                           onClick={() => handleSave(item.id)}
-                          className="bg-green-500 text-white text-center py-2 px-3 rounded-lg font-semibold hover:bg-green-600 transition-colors text-sm"
+                          className="bg-green-500 text-gray text-center py-2 px-3 rounded-lg font-semibold hover:bg-green-600 transition-colors text-sm"
                         >
                           Save
                         </button>
                         <button 
                           onClick={handleCancel}
-                          className="bg-gray-500 text-white text-center py-2 px-3 rounded-lg font-semibold hover:bg-gray-600 transition-colors text-sm"
+                          className="bg-gray-500 text-gray text-center py-2 px-3 rounded-lg font-semibold hover:bg-gray-600 transition-colors text-sm"
                         >
                           Cancel
                         </button>
@@ -302,7 +302,7 @@ export default function News() {
                       <>
                         <button 
                           onClick={() => handleEdit(item.id)}
-                          className="bg-blue-500 text-white text-center py-2 px-3 rounded-lg font-semibold hover:bg-blue-600 transition-colors text-sm"
+                          className="bg-blue-500 text-gray text-center py-2 px-3 rounded-lg font-semibold hover:bg-blue-600 transition-colors text-sm"
                         >
                           Edit
                         </button>
@@ -312,7 +312,7 @@ export default function News() {
                             console.log('Delete button clicked (horizontal), item ID:', item.id);
                             handleDelete(item.id);
                           }}
-                          className="bg-red-500 text-white text-center py-2 px-3 rounded-lg font-semibold hover:bg-red-600 transition-colors text-sm"
+                          className="bg-red-500 text-gray text-center py-2 px-3 rounded-lg font-semibold hover:bg-red-600 transition-colors text-sm"
                         >
                           Delete
                         </button>
