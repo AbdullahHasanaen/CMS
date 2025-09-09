@@ -22,7 +22,7 @@ const Screen: React.FC = () => {
 
   return (
     <div className="max-w-3xl mx-auto p-6 bg-white rounded-lg shadow">
-      <h2 className="text-2xl font-semibold mb-6 text-gray-700">Add New Program</h2>
+      <h2 className="text-2xl font-semibold mb-6 text-gray-700">Add New Screen</h2>
 
       <form onSubmit={handleSubmit}>
         {/* Screen Name */}
@@ -52,7 +52,7 @@ const Screen: React.FC = () => {
               onChange={(e) => setResolution(e.target.value)}
               className="w-full p-2 rounded border border-gray-300 bg-white"
             >
-              <option value="">Select resolution</option>
+              <option value="" disabled>Select resolution</option>
               <option value="1080">1080p</option>
               <option value="2K">2K</option>
               <option value="4K">4K</option>
@@ -77,8 +77,23 @@ const Screen: React.FC = () => {
               ))}
             </select>
           </div>
+          
         </div>
-
+        <div>
+           <label htmlFor="resolution" className="block text-sm font-medium text-gray-700 mb-1">
+              Screen Orientation
+            </label>
+            <select
+              id="resolution"
+              value={resolution}
+              onChange={(e) => setResolution(e.target.value)}
+              className="w-full p-2 rounded border border-gray-300 bg-white"
+            >
+              <option value="" disabled>Select resolution</option>
+              <option value="v">vertical</option>
+              <option value="h">Horezintal</option>
+            </select>
+          </div>
         {/* Submit */}
         <button
           type="submit"

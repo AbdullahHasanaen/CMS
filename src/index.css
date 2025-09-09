@@ -1,6 +1,19 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
+
+@them{
+
+  --breakpoint-*: initial;
+  --breakpoint-wforme1080: 1080px;  
+  --breakpoint-hforme11080: 1920px;
+  --breakpoint-wforme4k:3840px;
+  --breakpoint-hforme4k:2160px;
+  --breakpoint-wforme2k:2560px;
+  --breakpoint-hforme2k:1440px;
+
+
+}
 @custom-variant dark (&:is(.dark *));
 :root {
   font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
