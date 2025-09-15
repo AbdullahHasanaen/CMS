@@ -9,7 +9,10 @@ import Prev from './components/prev'
 import Users from './components/users'
 import type { ReactNode } from 'react'
 import Login from './components/login'
-import { useEffect, useState } from 'react'
+import { useEffect, useState } from 'react';
+
+import TextEditor from './components/edit'
+  
 import {
   Sidebar,
   SidebarProvider,
@@ -34,13 +37,13 @@ function App({ children }: { children?: ReactNode }) {
   }, [])
 
   const showSidebar = location.pathname !== '/login'
-
   return (
+     
     <SidebarProvider>
       {showSidebar && (
         <Sidebar>
           <SidebarHeader>
-            <h2>My Sidebar</h2>
+            <h2>CMS Site</h2>
             <ThemeProvider defaultTheme="dark" storageKey="vite-ui-theme">
               {children}
             </ThemeProvider>
@@ -73,6 +76,11 @@ function App({ children }: { children?: ReactNode }) {
                   <Link to="/users">Users</Link>
                 </SidebarMenuButton>
               </SidebarMenuItem>
+               <SidebarMenuItem>
+                <SidebarMenuButton asChild>
+                  <Link to="/edit">Text Writor</Link>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
             </SidebarMenu>
           </SidebarContent>
           <SidebarFooter>
@@ -89,11 +97,13 @@ function App({ children }: { children?: ReactNode }) {
           <Route path="/ads" element={<Ads />} />
           <Route path="/prev" element={<Prev />} />
           <Route path="/users" element={<Users />} />
+          <Route path="/edit" element={<TextEditor />} />
         </Routes>
       </div>
     </SidebarProvider>
   )
 }
+
 
 export default function RootApp(props: { children?: ReactNode }) {
   return (

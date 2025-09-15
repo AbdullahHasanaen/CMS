@@ -1,0 +1,8 @@
+{
+  "users": [
+    { "id": 1, "username": "ahmed", "email": "ahmed@example.com" }
+  ],
+  "posts": [
+    { "id": 1, "title": "أول بوست", "body": "نص تجريبي للبوست الأول" }
+  ]
+}
