@@ -179,7 +179,28 @@ export default function TextEditor() {
   }
 
   return (
-    <div className="min-h-screen bg-background p-4">
+    <div className="min-h-screen bg-background ">
+          <header className="bg-white w-[80vw] shadow-md rounded-b-2xl p-0 m-0">
+  <div
+    className="w-full px-6 py-4 flex items-center justify-between rounded-b-xl focus-within:outline-0"
+    style={{ backgroundColor: "#253a7d" }}
+  >
+    {/* User Box */}
+    <div className="flex items-center gap-2 bg-white p-5 mr-3 rounded-lg w-[200px] h-[45px]">
+      <img
+        src="./assets/icons/user.svg"
+        alt="user"
+        className="rounded-full w-12 h-12 p-2"
+      />
+      <h3 className="text-gray-800 font-semibold">Admin</h3>
+    </div>
+
+    {/* Nav Section */}
+    <nav className="flex items-center">
+      <h1 className="text-white font-bold text-lg">Text Writor</h1>
+    </nav>
+  </div>
+</header>
       <div className="max-w-4xl mx-auto space-y-6">
         <Card>
           <CardHeader>
@@ -257,12 +278,12 @@ export default function TextEditor() {
                 <Palette className="h-4 w-4" />
                 <span className="text-sm font-medium">Text Color:</span>
               </div>
-              <div className="flex flex-wrap gap-2 border">
+              <div className="flex flex-wrap gap-2">
                 {colors.map((color) => (
                 <button
                   key={color}
                   onClick={() => applyColor(color)}
-                  className={`w-8 h-8 rounded border-2 transition-all hover:scale-110 ${
+                  className={`w-8 h-8 rounded border-2  transition-all hover:scale-110 ${
                   selectedColor === color ? "border-gray-400 shadow-md" : "border-gray-200"
                   }`}
                   style={{ backgroundColor: color }}

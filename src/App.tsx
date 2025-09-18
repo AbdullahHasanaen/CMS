@@ -1,4 +1,5 @@
 import './App.css'
+
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom'
 import { ThemeProvider } from "@/components/theme-provider"
 import { Link } from 'react-router-dom'
@@ -10,8 +11,9 @@ import Users from './components/users'
 import type { ReactNode } from 'react'
 import Login from './components/login'
 import { useEffect, useState } from 'react';
-
+import Documentation from './components/decu'
 import TextEditor from './components/edit'
+import Display from './components/display'
   
 import {
   Sidebar,
@@ -36,14 +38,14 @@ function App({ children }: { children?: ReactNode }) {
     return () => clearInterval(id)
   }, [])
 
-  const showSidebar = location.pathname !== '/login'
+  const showSidebar = location.pathname !== '/login' && location.pathname !== '/display'
   return (
      
     <SidebarProvider>
       {showSidebar && (
         <Sidebar>
           <SidebarHeader>
-            <h2>CMS Site</h2>
+            
             <ThemeProvider defaultTheme="dark" storageKey="vite-ui-theme">
               {children}
             </ThemeProvider>
@@ -51,6 +53,11 @@ function App({ children }: { children?: ReactNode }) {
           <SidebarSeparator />
           <SidebarContent>
             <SidebarMenu>
+              <SidebarMenuItem>
+                <SidebarMenuButton asChild>
+                  <Link to="/display">Display Screen</Link>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
               <SidebarMenuItem>
                 <SidebarMenuButton asChild>
                   <Link to="/dashboard">Dashboard</Link>
@@ -80,7 +87,13 @@ function App({ children }: { children?: ReactNode }) {
                 <SidebarMenuButton asChild>
                   <Link to="/edit">Text Writor</Link>
                 </SidebarMenuButton>
+              </SidebarMenuItem> 
+              <SidebarMenuItem>
+                <SidebarMenuButton asChild>
+                  <Link to="/decu">Documentation</Link>
+                </SidebarMenuButton>
               </SidebarMenuItem>
+             
             </SidebarMenu>
           </SidebarContent>
           <SidebarFooter>
@@ -98,6 +111,8 @@ function App({ children }: { children?: ReactNode }) {
           <Route path="/prev" element={<Prev />} />
           <Route path="/users" element={<Users />} />
           <Route path="/edit" element={<TextEditor />} />
+          <Route path="/decu" element={<Documentation />} />
+          <Route path="/Display" element={<Display />} />
         </Routes>
       </div>
     </SidebarProvider>

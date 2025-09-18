@@ -93,6 +93,22 @@ const Screen: React.FC = () => {
               <option value="v">vertical</option>
               <option value="h">Horezintal</option>
             </select>
+          </div> 
+          
+          <div>
+           <label htmlFor="resolution" className="block text-sm font-medium text-gray-700 mb-1 pt-5">
+              Admin Access
+            </label>
+            <select
+              id="resolution"
+              value={resolution}
+              onChange={(e) => setResolution(e.target.value)}
+              className="w-full p-2 rounded border border-gray-300 bg-white"
+            >
+              <option value="" disabled>Select Access</option>
+              <option value="v">a</option>
+              <option value="h">b</option>
+            </select>
           </div>
         {/* Submit */}
         <button

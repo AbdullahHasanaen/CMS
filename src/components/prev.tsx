@@ -41,17 +41,30 @@ const data = [
 
 const App = () => {
   return (
-    <div className="bg-gray-100 min-h-screen py-12 font-sans">
-      <div className="container mx-auto px-4">
-        <h1 className="text-4xl sm:text-5xl font-bold text-center text-gray-800 mb-6">
-         Latest news
-        </h1>
-        <p className="text-center text-lg text-gray-600 mb-12">
-         Display Links 
-        </p>
-        <hr className="w-full border-t-2 border-gray-300 my-8" />
-        
-        
+    <div className="bg-white min-h-screen font-sans">
+      <header className="bg-white w-[80vw] shadow-md rounded-b-2xl p-0 m-0">
+  <div
+    className="w-full px-6 py-4 flex items-center justify-between rounded-b-xl focus-within:outline-0"
+    style={{ backgroundColor: "#253a7d" }}
+  >
+    {/* User Box */}
+    <div className="flex items-center gap-2 bg-white p-5 mr-3 rounded-lg w-[200px] h-[45px]">
+      <img
+        src="./assets/icons/user.svg"
+        alt="user"
+        className="rounded-full w-12 h-12 p-2"
+      />
+      <h3 className="text-gray-800 font-semibold">Admin</h3>
+    </div>
+
+    {/* Nav Section */}
+    <nav className="flex items-center">
+      <h1 className="text-white font-bold text-lg">Links Dashboard</h1>
+    </nav>
+  </div>
+</header>
+
+      <div className="container mx-auto p-10"> 
         <div className='grid gap-8 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5'>
           {data.map((item) => (
             <div 

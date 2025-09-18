@@ -1,22 +1,61 @@
+import { User } from "lucide-react";
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 
+
+
+
+async function validateEmail(username: string , password: string) {
+  try {
+    
+    const requistOptions = {
+      method: 'POST',
+      headers:{
+        'Content-Type': 'application/json',
+        'Accept': 'application/json'
+      },
+      body: JSON.stringify({username,password})
+      
+    }
+    const res = await fetch("https://cms.go.iq/api/Auth/login", requistOptions);
+    if (!res.ok) {
+      throw new Error(`HTTP error! status: ${res.status}`);
+    }
+    const data = await res.json();
+    localStorage.setItem("token", data.token);
+    console.log("Success:", data);
+    return data;
+  } catch (err: string | any) {
+    console.error("Error:", err.message);
+    alert("UserName or password is un corect");
+    throw err;
+      }
+}
 export default function Login() {
+
   const navigate = useNavigate();
   const [password, setPassword] = useState("");
-  const [email, setEmail] = useState("");
+  const [username, setUsername] = useState("");
   const [showEye, setShowEye] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!email) return alert("Please enter email");
+    if (!username) return alert("Please enter username");
     if (!password) return alert("Please enter password");
 
-    const payload = { email, password };
-    console.log("Submitting:", payload);
-    navigate("/dashboard");
+     try {
+      const result = await validateEmail(username, password);
+      console.log("Login Result:", result);
 
-    setEmail("");
+      // روح للداشبورد بعد نجاح تسجيل الدخول
+      navigate("/dashboard");
+    } catch (error) {
+      console.error("UserName or password is un corect", error);
+    }
+
+
+
+    setUsername("");
     setPassword("");
   };
 
@@ -31,23 +70,22 @@ export default function Login() {
           {/* Email */}
           <div>
             <label
-              htmlFor="email"
+              htmlFor="username"
               className="block text-sm font-medium text-gray-700 mb-1"
             >
-              Email
+              UserName
             </label>
             <input
-              id="email"
-              type="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder="Enter your email"
+              id="ueserName"
+              type="text"
+              value={username}
+              onChange={(e) => setUsername(e.target.value)}
+              placeholder="Enter your username"
               className="w-full p-2 rounded border border-gray-300 bg-white text-gray-700 shadow-sm
                        focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition"
             />
           </div>
 
-          {/* Password */}
           <div>
             <label
               htmlFor="password"
@@ -58,7 +96,7 @@ export default function Login() {
             <div className="relative bg-transparent">
               <input
                 id="password"
-                type={showEye ? "text" : "password"}  // ✅ تعديل الاتجاه
+                type={showEye ? "text" : "password"}
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="Enter your password"

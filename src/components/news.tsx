@@ -106,7 +106,7 @@ export default function News() {
   };
 
   return (
-    <div className="bg-gray-100 min-h-screen text-gray-900 p-8 relative">
+    <div className="bg-gray-100 min-h-screen text-gray-900  relative">
       {/* Toast Notification */}
       {toast && (
         <div className={`fixed top-4 right-4 z-50 p-4 rounded-lg shadow-lg transition-all duration-300 ${
@@ -125,12 +125,29 @@ export default function News() {
           </div>
         </div>
       )}
+    <header className="bg-white w-[80vw] shadow-md rounded-b-2xl p-0 m-0">
+  <div
+    className="w-full px-6 py-4 flex items-center justify-between rounded-b-xl focus-within:outline-0"
+    style={{ backgroundColor: "#253a7d" }}
+  >
+    {/* User Box */}
+    <div className="flex items-center gap-2 bg-white p-5 mr-3 rounded-lg w-[200px] h-[45px]">
+      <img
+        src="./assets/icons/user.svg"
+        alt="user"
+        className="rounded-full w-12 h-12 p-2"
+      />
+      <h3 className="text-gray-800 font-semibold">Admin</h3>
+    </div>
 
-      {/* Page Title */}
-      <h1 className="text-3xl font-bold text-center mb-10 text-gray-800">News Dashboard</h1>
-
+    {/* Nav Section */}
+    <nav className="flex items-center">
+      <h1 className="text-white font-bold text-lg">News Dashboard</h1>
+    </nav>
+  </div>
+</header>
       {/* Cards Container */}
-      <div className="container mx-auto">
+      <div className="container mx-auto p-10">
         <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6">
           {/* Vertical cards container */}
           <div className="contents">

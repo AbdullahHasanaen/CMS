@@ -96,7 +96,29 @@ export default function Ads() {
   };
 
   return (
-    <div className="bg-gray-100 min-h-screen text-gray-900 p-8 relative">
+    <div className="bg-gray-100 min-h-screen text-gray-900  relative">
+      <header className="bg-white w-[80vw] shadow-md rounded-b-2xl p-0 m-0">
+  <div
+    className="w-full px-6 py-4 flex items-center justify-between rounded-b-xl focus-within:outline-0"
+    style={{ backgroundColor: "#253a7d" }}
+  >
+    {/* User Info */}
+    <div className="flex items-center gap-2 bg-white p-5 mr-3 rounded-lg w-[200px] h-[45px]">
+      <img
+        src="/assets/icons/user.svg"
+        alt="user"
+        className="rounded-full w-12 h-12 p-2"
+      />
+      <h3 className="font-semibold text-gray-800">Admin</h3>
+    </div>
+
+    {/* Dashboard Title */}
+    <nav className="flex">
+      <h1 className="text-white font-bold text-lg">Advertisement Dashboard</h1>
+    </nav>
+  </div>
+</header>
+
       {/* Toast Notification */}
       {toast && (
         <div className={`fixed top-4 right-4 z-50 p-4 rounded-lg shadow-lg transition-all duration-300 ${
@@ -115,13 +137,10 @@ export default function Ads() {
           </div>
         </div>
       )}
-
-      {/* Page Title */}
-      <h1 className="text-3xl font-bold text-center mb-10 text-gray-800">Advetisment Dashboard</h1>
        
       {/* Cards Container */}
 
-        <div className="container mx-auto">
+        <div className="container mx-auto p-10">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
           {adsData
           .map((item) => (

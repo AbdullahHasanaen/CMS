@@ -41,23 +41,27 @@ const App: React.FC = () => {
   return (
     <div className=" h-screen ">
       {/* Navbar */}
-      <header className="bg-white shadow-md sm:flex flex-col rounded-b-2xl flex flex-col  sm:w-50px md:bg-gray-100 lg:bg-gray-100 sm:bg-red-100 ">
-        <div className=" w-full px-6 py-4 flex items-center justify-between bg-blue-950 rounded-b-xl outline outline-0 foucus-within:outline-0">
-          <img src="./public/assets/aamal.webp" alt="" className="rounded-[50%] p-5 w-25 h-25 "/>
-          <nav className="flex gap-6">
+      <header className="bg-white w-[80vw] shadow-md sm:flex flex-col rounded-b-2xl flex flex-col   ">
+        <div className=" w-full px-6 py-4 flex items-center justify-start  rounded-b-xl outline outline-0 foucus-within:outline-0 "
+        style={{backgroundColor:'#253a7d'}}>
+          <div className="flex items-center gap-2 bg-white p-5 mr-3 rounded-lg w-[200px] h-[45px]">
+      <img
+        src="./assets/icons/user.svg"
+        alt="user"
+        className="rounded-full w-12 h-12 p-2"
+      />
+      <h3 className="text-gray-800 font-semibold">Admin</h3>
+        </div>
+          <nav className="flex gap-6 ">
             {menuItems.map((item) => (
               <button
                 key={item.id}
                 className={`outline 
                   outline-0 
-                  foucus-within:outline-0 
-                  flex 
-                  items-center 
-                  gap-2
-                  px-3 py-2 rounded-md transition-colors relative
+                  foucus-within:outline-0 flex justify-start items-center gap-2 px-3 py-2 rounded-md transition-colors relative
                   ${
                     activeTab === item.id
-                      ? "text-blue-600 font-semibold"
+                      ? "text-blue-600 font-semibold outline-0 border-none "
                       : "text-gray-600 hover:text-blue-500"
                   }`}
                 onClick={() => setActiveTab(item.id as Tab)}
@@ -70,11 +74,14 @@ const App: React.FC = () => {
               </button>
             ))}
           </nav>
+          <div>
+            <h1 className="ml-30 font-sans sans-serif font-share font-normal not-italic text-white ">أعمال</h1>
+          </div>
         </div>
       </header>
 
       {/* Main Content - full height except navbar */}
-      <main className="flex-1 p-6 ">
+      <main className="flex-1 p-6">
         <div className=" w-full h-full bg-white rounded-2xl shadow-xl p-8 overflow-auto">
           {renderContent()}
         </div>
